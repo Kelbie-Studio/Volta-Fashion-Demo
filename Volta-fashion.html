@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VOLTA — New Season</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --black: #0A0A0A;
+      --black2: #111111;
+      --black3: #181818;
+      --white: #F5F5F2;
+      --gray: #666660;
+      --gray2: #AAAAAA;
+      --lime: #C8E02A;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 22px 48px;
+      background: rgba(10, 10, 10, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .nav-left {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-left a {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gray);
+      text-decoration: none;
+      transition: color .3s;
+    }
+
+    .nav-left a:hover {
+      color: var(--white);
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px;
+      letter-spacing: 0.12em;
+      color: var(--white);
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .nav-right {
+      display: flex;
+      justify-content: flex-end;
+      gap: 24px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-right a {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gray);
+      text-decoration: none;
+      transition: color .3s;
+    }
+
+    .nav-right a:hover {
+      color: var(--white);
+    }
+
+    .nav-shop {
+      padding: 8px 20px;
+      background: var(--lime);
+      color: var(--black);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: opacity .3s;
+    }
+
+    .nav-shop:hover {
+      opacity: .85;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 68px;
+    }
+
+    .hero-left {
+      background: var(--black);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 80px 64px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left-accent {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--lime);
+    }
+
+    .hero-wordmark {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(96px, 14vw, 180px);
+      letter-spacing: 0.04em;
+      color: var(--white);
+      line-height: 0.88;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .hero-wordmark-outline {
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255, 255, 255, .2);
+    }
+
+    .hero-tagline {
+      font-size: 14px;
+      color: var(--gray2);
+      max-width: 340px;
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+
+    .hero-tagline strong {
+      color: var(--white);
+      font-weight: 500;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-lime {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 32px;
+      background: var(--lime);
+      color: var(--black);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: opacity .3s;
+    }
+
+    .btn-lime:hover {
+      opacity: .85;
+    }
+
+    .btn-white-ghost {
+      display: inline-flex;
+      align-items: center;
+      padding: 13px 32px;
+      border: 1px solid rgba(255, 255, 255, .15);
+      color: var(--white);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: border-color .3s;
+    }
+
+    .btn-white-ghost:hover {
+      border-color: var(--lime);
+      color: var(--lime);
+    }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-right img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .hero-right-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(10, 10, 10, .4) 0%, transparent 30%);
+    }
+
+    .hero-right-tag {
+      position: absolute;
+      top: 40px;
+      right: 40px;
+      background: var(--lime);
+      padding: 10px 16px;
+    }
+
+    .hero-right-tag-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      color: var(--black);
+    }
+
+    /* TICKER */
+    .ticker {
+      background: var(--lime);
+      padding: 11px 0;
+      overflow: hidden;
+    }
+
+    .ticker-track {
+      display: flex;
+      gap: 48px;
+      white-space: nowrap;
+      animation: ticker 16s linear infinite;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--black);
+      font-weight: 500;
+    }
+
+    .ticker-track .sep {
+      opacity: .4;
+    }
+
+    @keyframes ticker {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* SHARED */
+    h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(44px, 6vw, 80px);
+      letter-spacing: 0.04em;
+      line-height: 0.96;
+      margin-bottom: 14px;
+    }
+
+    /* COLLECTION */
+    .collection {
+      padding: 80px 48px;
+      background: var(--black);
+    }
+
+    .collection-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 48px;
+    }
+
+    .collection-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(48px, 7vw, 92px);
+      letter-spacing: 0.04em;
+      line-height: 0.9;
+    }
+
+    .collection-title em {
+      display: block;
+      font-style: normal;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255, 255, 255, .2);
+    }
+
+    .collection-sub {
+      font-size: 13px;
+      color: var(--gray);
+      max-width: 240px;
+      text-align: right;
+      line-height: 1.7;
+    }
+
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .product-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .product-thumb {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-thumb:nth-child(1) {
+      aspect-ratio: 3/4;
+    }
+
+    .product-img-wrap {
+      aspect-ratio: 3/4;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform .6s ease;
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    .product-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 32px 20px 20px;
+      background: linear-gradient(transparent, rgba(10, 10, 10, .85));
+      transform: translateY(100%);
+      transition: transform .35s ease;
+    }
+
+    .product-card:hover .product-overlay {
+      transform: translateY(0);
+    }
+
+    .product-overlay-link {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--lime);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .product-overlay-link::after {
+      content: '→';
+    }
+
+    .product-info {
+      padding: 14px 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .product-name {
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+    }
+
+    .product-price {
+      font-size: 12px;
+      color: var(--gray2);
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: var(--lime);
+      padding: 4px 10px;
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--black);
+      font-weight: 500;
+    }
+
+    /* MANIFESTO */
+    .manifesto {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .manifesto-img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      object-position: center 30%;
+      display: block;
+    }
+
+    .manifesto-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 10, 10, .72);
+    }
+
+    .manifesto-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 48px;
+    }
+
+    .manifesto-label {
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--lime);
+      margin-bottom: 24px;
+    }
+
+    .manifesto-quote {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(44px, 7vw, 96px);
+      letter-spacing: 0.03em;
+      line-height: 0.96;
+      max-width: 900px;
+      margin-bottom: 28px;
+    }
+
+    .manifesto-quote .outline {
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255, 255, 255, .5);
+    }
+
+    .manifesto-body {
+      font-size: 15px;
+      color: rgba(245, 245, 242, .6);
+      max-width: 480px;
+      line-height: 1.8;
+    }
+
+    /* DROPS */
+    .drops {
+      padding: 80px 48px;
+      background: var(--black2);
+    }
+
+    .drops-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 40px;
+    }
+
+    .drops-label {
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+
+    .drops-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: rgba(255, 255, 255, .05);
+    }
+
+    .drop-item {
+      background: var(--black2);
+      padding: 48px 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .drop-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 64px;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, .05);
+      line-height: 1;
+    }
+
+    .drop-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 30px;
+      letter-spacing: 0.06em;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .drop-sub {
+      font-size: 13px;
+      color: var(--gray);
+      margin-top: 6px;
+    }
+
+    .drop-tag {
+      display: inline-block;
+      padding: 5px 14px;
+      border: 1px solid rgba(200, 224, 42, .3);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--lime);
+      align-self: flex-start;
+    }
+
+    .drop-tag.sold {
+      border-color: rgba(255, 255, 255, .15);
+      color: var(--gray);
+    }
+
+    /* NEWSLETTER */
+    .newsletter {
+      padding: 80px 48px;
+      background: var(--black3);
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, .05);
+    }
+
+    .newsletter-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--lime);
+      margin-bottom: 20px;
+    }
+
+    .newsletter h2 {
+      margin-bottom: 14px;
+    }
+
+    .newsletter p {
+      font-size: 14px;
+      color: var(--gray);
+      margin-bottom: 36px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .newsletter-input {
+      flex: 1;
+      padding: 14px 20px;
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-right: none;
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .newsletter-input::placeholder {
+      color: var(--gray);
+    }
+
+    .newsletter-input:focus {
+      border-color: rgba(200, 224, 42, .4);
+    }
+
+    .newsletter-btn {
+      padding: 14px 24px;
+      background: var(--lime);
+      color: var(--black);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: opacity .3s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .newsletter-btn:hover {
+      opacity: .85;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--black);
+      border-top: 1px solid rgba(255, 255, 255, .05);
+      padding: 32px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 0.12em;
+      color: var(--white);
+    }
+
+    .footer-copy {
+      font-size: 11px;
+      color: var(--gray);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gray);
+      text-decoration: none;
+      transition: color .3s;
+    }
+
+    .footer-links a:hover {
+      color: var(--lime);
+    }
+
+    /* REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (max-width: 900px) {
+      nav {
+        padding: 18px 24px;
+        grid-template-columns: auto 1fr;
+      }
+
+      .nav-left,
+      .nav-right {
+        display: none;
+      }
+
+      .nav-logo {
+        text-align: left;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-left {
+        padding: 60px 24px;
+      }
+
+      .hero-right {
+        min-height: 60vw;
+      }
+
+      .collection,
+      .drops,
+      .newsletter,
+      .manifesto-content {
+        padding: 60px 24px;
+      }
+
+      .collection-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .collection-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .collection-sub {
+        text-align: left;
+      }
+
+      .drops-grid {
+        grid-template-columns: 1fr;
+      }
+
+      footer {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <ul class="nav-left">
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#manifesto">About</a></li>
+    </ul>
+    <a href="#" class="nav-logo">VOLTA</a>
+    <ul class="nav-right">
+      <li><a href="#drops">Drops</a></li>
+      <li><a href="#collection" class="nav-shop">Shop now</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-left-accent"></div>
+      <div class="hero-wordmark reveal">
+        VOL<br /><span class="hero-wordmark-outline">TA</span>
+      </div>
+      <p class="hero-tagline reveal"><strong>New Season — 2025.</strong>Wearable tension. Clothes built for people who
+        don't need to explain themselves.</p>
+      <div class="hero-ctas reveal">
+        <a href="#collection" class="btn-lime">Shop the collection</a>
+        <a href="#manifesto" class="btn-white-ghost">Our story</a>
+      </div>
+    </div>
+    <div class="hero-right reveal">
+      <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&q=85"
+        alt="VOLTA — New Season Collection" loading="eager" />
+      <div class="hero-right-overlay"></div>
+      <div class="hero-right-tag">
+        <div class="hero-right-tag-text">Season 06 — Tension &amp; Form</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>New season</span><span class="sep">·</span><span>Free delivery Lagos</span><span
+        class="sep">·</span><span>Limited drops</span><span class="sep">·</span><span>Made in Nigeria</span><span
+        class="sep">·</span><span>Season 06</span><span class="sep">·</span><span>New season</span><span
+        class="sep">·</span><span>Free delivery Lagos</span><span class="sep">·</span><span>Limited drops</span><span
+        class="sep">·</span><span>Made in Nigeria</span><span class="sep">·</span><span>Season 06</span><span
+        class="sep">·</span>
+    </div>
+  </div>
+
+  <!-- COLLECTION -->
+  <section id="collection" class="collection">
+    <div class="collection-header reveal">
+      <div class="collection-title">New<br /><em>arrivals.</em></div>
+      <p class="collection-sub">Six new pieces. No filler. Each one earns its place in your wardrobe.</p>
+    </div>
+    <div class="collection-grid reveal">
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=700&q=85"
+            alt="Structured Blazer — Onyx" loading="lazy" />
+          <div class="product-tag">New</div>
+          <div class="product-overlay"><a href="#" class="product-overlay-link">View piece</a></div>
+        </div>
+        <div class="product-info">
+          <span class="product-name">Structured Blazer — Onyx</span>
+          <span class="product-price">₦85,000</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=85"
+            alt="Wide Leg Trouser — Slate" loading="lazy" />
+          <div class="product-overlay"><a href="#" class="product-overlay-link">View piece</a></div>
+        </div>
+        <div class="product-info">
+          <span class="product-name">Wide Leg Trouser — Slate</span>
+          <span class="product-price">₦58,000</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=700&q=85"
+            alt="Oversized Coat — Ivory" loading="lazy" />
+          <div class="product-tag">Last 3</div>
+          <div class="product-overlay"><a href="#" class="product-overlay-link">View piece</a></div>
+        </div>
+        <div class="product-info">
+          <span class="product-name">Oversized Coat — Ivory</span>
+          <span class="product-price">₦120,000</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section id="manifesto" class="manifesto">
+    <img class="manifesto-img"
+      src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1600&q=85"
+      alt="VOLTA editorial" loading="lazy" />
+    <div class="manifesto-overlay"></div>
+    <div class="manifesto-content reveal">
+      <div class="manifesto-label">Our manifesto</div>
+      <div class="manifesto-quote">Dressed with intention.<br /><span class="outline">Never by accident.</span></div>
+      <p class="manifesto-body">VOLTA was founded in Lagos in 2021 by a group of designers tired of fashion that needed
+        a caption to be understood. We make clothes that carry their own weight — structured, considered, and made for
+        people who move through rooms intentionally.</p>
+    </div>
+  </section>
+
+  <!-- DROPS -->
+  <section id="drops" class="drops">
+    <div class="drops-header reveal">
+      <div class="drops-label">Upcoming &amp; current drops</div>
+    </div>
+    <div class="drops-grid reveal">
+      <div class="drop-item">
+        <div class="drop-num">01</div>
+        <div>
+          <div class="drop-name">The Monochrome Edit</div>
+          <div class="drop-sub">Eight pieces. One palette. Available now.</div>
+        </div>
+        <div class="drop-tag">In stock</div>
+      </div>
+      <div class="drop-item">
+        <div class="drop-num">02</div>
+        <div>
+          <div class="drop-name">The Tailoring Drop</div>
+          <div class="drop-sub">Bespoke suiting for the modern wardrobe. Launching March 2026.</div>
+        </div>
+        <div class="drop-tag">Coming soon</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section id="newsletter" class="newsletter">
+    <div class="newsletter-eyebrow reveal">Stay in the loop</div>
+    <h2 class="reveal">Drop first.<br />Always.</h2>
+    <p class="reveal">New pieces, restocks, and limited drops — delivered before anyone else.</p>
+    <div class="newsletter-form reveal">
+      <input type="email" class="newsletter-input" placeholder="your@email.com" />
+      <button class="newsletter-btn">Subscribe</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo-text">VOLTA</div>
+    <div class="footer-copy">© 2025 Volta Studio, Lagos. All rights reserved.</div>
+    <div class="footer-links">
+      <a href="#">Instagram</a>
+      <a href="#">TikTok</a>
+      <a href="#">Email</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('visible')); return; }
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+          if (entry.isIntersecting) { setTimeout(() => entry.target.classList.add('visible'), i * 55); obs.unobserve(entry.target); }
+        });
+      }, { threshold: 0.06 });
+      els.forEach(e => obs.observe(e));
+    })();
+  </script>
+</body>
+
+</html>
